@@ -83,6 +83,16 @@ links = [ { name = "Project page", url = "https://example.org/patch" } ]
 
 `summary`, `status` and at least one link are required, and the first link is where the tool's name goes. Statuses go stale, so give a version or date and say when you checked. Never link to anything that distributes game files or ROMs.
 
+## The "Where to start" tab
+
+Built from `data/start.toml`:
+
+- `[[approach]]` blocks are the community's suggested ways to begin, ranked (file order = rank). Each has a `sequence` of game ids, a `summary`, and optional `share`, `pros`, `cons` and `sources` (links).
+- `[[tip]]` blocks are recurring per-game advice.
+- `[[pick]]` blocks are the maintainer's own recommendation per game (`start_order`, `verdict`, `best_way`, `why`). The "My recommendations" table appears on the site once at least one pick is filled in.
+
+When you add or change community advice, say where it came from (thread links) and keep the sample caveat in `[community]` honest.
+
 ## Add a game, platform or type
 
 Same idea: append a `[[game]]` block to `data/games.toml` (its position is its canon order) and create `data/releases/<id>.toml`; add a `[<id>]` table to `data/platforms.toml`; add one to `data/types.toml` and give it a `--t-<id>` colour in each theme in `src/style.css`.

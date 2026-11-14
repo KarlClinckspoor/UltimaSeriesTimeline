@@ -1,0 +1,253 @@
+# "Where to start" tab. Two parts:
+#   1. [[approach]] + [[tip]]  what the community recommends, ranked (from research)
+#   2. [[pick]]      the maintainer's own recommendation for each main entry (YOU FILL THIS IN)
+#
+# The "My recommendations" table on the site stays hidden until at least one [[pick]] below has
+# a verdict, best_way or why. Leave a field as "" (or delete the line) to skip it.
+
+# ---------------------------------------------------------------------------
+# Verdict labels used by [[pick]] (add or rename freely; picks must use one of these ids)
+# ---------------------------------------------------------------------------
+[verdict.start]
+label = "Start here"
+
+[verdict.core]
+label = "Play next"
+
+[verdict.optional]
+label = "Optional"
+
+[verdict.later]
+label = "Save for later"
+
+[verdict.skip]
+label = "Skip"
+
+# ---------------------------------------------------------------------------
+# PART 1: what the community recommends (research, checked November 2026)
+# Ranked by how often each answer appears. Order in this file = rank on the site.
+# ---------------------------------------------------------------------------
+[community]
+checked = "November 2026"
+note = "About 70 recommendations from roughly 20 forum threads, mostly GOG forum posts from 2011 to 2019, plus a ResetEra poll (2019, 63 votes) and a RetroGameTalk thread (2026). The same few regulars post in many threads and fans are over-represented. Reddit could not be sampled, and no thread about the November 2026 Steam release was found. Shares are rough."
+
+[[approach]]
+label = "Start at IV, then play on in order"
+share = "about 35%"
+sequence = ["u4", "u5", "u6", "u7", "si"]
+summary = "The most common answer: skip or skim I to III, begin with Quest of the Avatar, then follow the Avatar through V and VI, usually stopping around VII or carrying on."
+pros = "IV is where the series' world and its eight virtues take shape, and later games assume its story. Its combat is turn-based and easier to learn than the earlier games. In the ResetEra poll IV led with 38%."
+cons = "The interface is keyboard-driven and feels clunky today; people tell newcomers to read the manual and reference cards."
+sources = [ { name = "GOG: tips for someone who hasn't played", url = "https://www.gog.com/forum/ultima_series/tips_for_someone_who_hasnt_played_ultima" }, { name = "ResetEra poll (2019)", url = "https://www.resetera.com/threads/ultima-where-should-one-begin.160021/" }, { name = "RetroGameTalk (2026)", url = "https://retrogametalk.com/threads/best-place-to-start-with-the-ultima-games.27168/" } ]
+
+[[approach]]
+label = "Start at VII (The Black Gate), ideally with Exult"
+share = "about 28%"
+sequence = ["u7", "uw2", "si"]
+summary = "The other leading answer: jump straight to The Black Gate, then Serpent Isle (with Ultima Underworld II slotted between them if you like)."
+pros = "The mouse interface is the most modern-feeling of the old games, many call it the best, and its dialogue and books explain the backstory. In the ResetEra poll VII took 33%."
+cons = "Combat is weak, and some say it leans on knowledge of earlier games. Save often: an item-vanishing bug is mentioned repeatedly."
+sources = [ { name = "GOG: starting points for 3 classic RPG series", url = "https://www.gog.com/forum/general_archive/starting_points_for_3_classic_rpg_series" }, { name = "GOG: Ultima 7 as first Ultima game", url = "https://www.gog.com/forum/general/ultima_7_as_first_ultima_game_to_play" } ]
+
+[[approach]]
+label = "\"Best first\": IV and VII, with the Underworlds on the side"
+share = "about 12%"
+sequence = ["u4", "u7", "uw1", "uw2", "si"]
+summary = "A compromise: play IV and VII as the two anchors, treat the Underworld games as an alternative or side start, and leave the rest for later. Nobody posts exactly this ordered list; it is assembled from replies that name IV and VII together and Underworld as a standalone option."
+pros = "You get the foundations (IV) and the most polished entry (VII), and the Underworlds need no series knowledge."
+cons = "It skips V and VI, so the Avatar's arc between IV and VII is left out."
+sources = [ { name = "GOG: thinking of trying the series", url = "https://www.gog.com/forum/ultima_series/thinking_of_trying_the_series_where_to_start" }, { name = "GOG: looking to play the Ultima games", url = "https://www.gog.com/forum/general_archive/looking_to_play_the_ultima_games" } ]
+
+[[approach]]
+label = "Chronological, from Ultima I"
+share = "about 6% (up to a quarter in some threads)"
+sequence = ["u1", "u2", "u3", "u4", "u5", "u6", "u7", "si", "u8", "u9"]
+summary = "Release order, I through IX. A minority view, mostly from people who played in the 1980s or who want the full story."
+pros = "Every story reference lands, and you see how the design grew."
+cons = "I to III are described as grindy and unbalanced (II is the most-named skip), and many replies say starting there puts people off the series."
+sources = [ { name = "Ultima Codex: best order to play (2009)", url = "https://ultimacodex.com/2009/08/what-is-the-best-order-to-play-the-ultimas-in/" }, { name = "GOG: new to the series, storyline question", url = "https://www.gog.com/forum/ultima_series/new_to_the_series_question_about_storyline_and_no_spoilers" } ]
+
+[[approach]]
+label = "Start at VI, as a bridge to VII"
+share = "about 8%"
+sequence = ["u6", "u7", "si"]
+summary = "VI first, for its tactical combat and as a smoother step toward VII."
+pros = "A mouse interface closer to VII, with the Avatar's story already in progress."
+cons = "The original's mouse support is awkward; players suggest Nuvie and turning off ally AI."
+sources = [ { name = "GOG: which chapter should I start with", url = "https://www.gog.com/forum/ultima_series/which_chapter_of_ultima_should_i_start_with" } ]
+
+[[approach]]
+label = "Underworld first"
+share = "a few suggestions in about 6 threads"
+sequence = ["uw1", "uw2"]
+summary = "Begin with Ultima Underworld: one character, a compact world, nothing to catch up on, and a first-person interface."
+pros = "UW1 stands alone, and UW2 fits between The Black Gate and Serpent Isle."
+cons = "It is a different kind of game from the main series, and the real-time controls draw complaints."
+sources = [ { name = "GOG: gah, where to start", url = "https://www.gog.com/forum/ultima_series/gah_where_to_start" }, { name = "GOG: new to Ultima", url = "https://www.gog.com/forum/ultima_series/new_to_ultima" } ]
+
+[[approach]]
+label = "Reverse chronological (IX first)"
+share = "essentially none"
+sequence = ["u9", "u8", "u7", "u6", "u5", "u4"]
+summary = "Nobody in the threads read recommends starting with IX and working back. The nearest was a single poster who said to play VII last. IX is the most common game people say to skip or save for last."
+pros = "None given."
+cons = "IX contradicts earlier games and is described as flawed; if you play it, people advise fan patches."
+
+# ---------------------------------------------------------------------------
+# What the threads say about playing each game (recurring tips)
+# ---------------------------------------------------------------------------
+[[tip]]
+game = "u1"
+text = "Optional. Enter a dungeon and kill things early, as Ultima I has no maximum hit points. Pix's Ultima Patcher adds EGA/VGA upgrades."
+
+[[tip]]
+game = "u2"
+text = "The most-named skip. Fan upgrades exist through Pix's Ultima Patcher."
+
+[[tip]]
+game = "u3"
+text = "Optional, with a food grind. Fan upgrades and the LairWare Mac version come up."
+
+[[tip]]
+game = "u4"
+text = "Read the manual and reference cards; the keyboard controls take getting used to. xu4 and the upgrade patch are the usual advice. One 2026 poster warned off the console ports."
+
+[[tip]]
+game = "u5"
+text = "Play the PC version with the upgrade patch, or the Lazarus remake. The NES port is called poor."
+
+[[tip]]
+game = "u6"
+text = "Nuvie is the usual way (older posts called it unstable; a later one says that is out of date). Turn off ally AI."
+
+[[tip]]
+game = "se"
+text = "Optional; runs on Ultima VI's engine. Play before Martian Dreams. Rarely suggested as a starting point."
+
+[[tip]]
+game = "md"
+text = "Optional; Ultima VI engine. Play after Savage Empire."
+
+[[tip]]
+game = "uw1"
+text = "Stands alone. Save often. Mouselook mods such as UltimaHacks come up."
+
+[[tip]]
+game = "u7"
+text = "Exult is the favourite way to play (with Marzo's Keyring Mod). Save often because of an item-vanishing bug. UltimaHacks eases the controls. Forge of Virtue is not a starting point."
+
+[[tip]]
+game = "uw2"
+text = "Fits between The Black Gate and Serpent Isle and sets up the latter."
+
+[[tip]]
+game = "si"
+text = "Play after The Black Gate, ideally with Underworld II in between. It is effectively a separate game."
+
+[[tip]]
+game = "u8"
+text = "Divisive: some call it a step down with weak combat, others say not to skip it for its atmosphere. GOG's patches are advised."
+
+[[tip]]
+game = "u9"
+text = "The most common skip or last pick. It contradicts earlier games. If you play it, use fan patches and the dialogue patch."
+
+
+# ---------------------------------------------------------------------------
+# YOUR TABLE. One block per main entry, in canon order.
+#   start_order : where it sits in YOUR suggested playing order (1 = play first). Leave out if it is not in your path.
+#   verdict     : one of the ids above: start, core, optional, later, skip
+#   best_way    : HOW you would play it today: which version, engine, patches and settings
+#                 e.g. "GOG copy + Pix's Ultima Patcher, DOSBox Staging" or "Exult (needs the GOG files)"
+#   why         : one or two sentences: who it is for, what to expect, what to watch out for
+# ---------------------------------------------------------------------------
+
+[[pick]]
+game = "akal"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "u1"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "u2"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "u3"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "u4"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "u5"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "u6"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "se"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "md"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "uw1"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "u7"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "uw2"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "si"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "u8"
+verdict = ""
+best_way = ""
+why = ""
+
+[[pick]]
+game = "u9"
+verdict = ""
+best_way = ""
+why = ""

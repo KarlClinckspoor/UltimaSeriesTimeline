@@ -319,7 +319,43 @@ function renderPatches() {
   }).join('');
 }
 
-const VIEWS = ['timeline', 'compact', 'table', 'patches'];
+/* ======================= WHERE TO START ======================= */
+function renderStart() {
+  const S = D.start, box = document.getElementById('start');
+  let html = '';
+  if (S.approaches.length) {
+    html += `<h2 class="pt-kind">What people recommend, ranked</h2>
+      <p class="st-intro">Answers to "where should I start?" collected from forums and discussion threads (checked ${esc((S.community || {}).checked || '')}), most common first. ${esc((S.community || {}).note || '')}</p>
+      <ol class="st-rank">` + S.approaches.map(a => `<li class="st-card">
+        <h3>${esc(a.label)}${a.share ? `<span class="st-share">${esc(a.share)}</span>` : ''}</h3>
+        <div class="st-seq">${a.sequence.map((g, i) => `${i ? '<span class="st-arrow">→</span>' : ''}<span class="pt-game" title="${esc(GMAP[g].t)}">${esc(GMAP[g].a)}</span>`).join('')}</div>
+        <p>${esc(a.summary)}</p>
+        <dl>
+          ${a.pros ? `<dt>Why people pick it</dt><dd>${esc(a.pros)}</dd>` : ''}
+          ${a.cons ? `<dt>The catch</dt><dd>${esc(a.cons)}</dd>` : ''}
+        </dl>
+        ${a.sources && a.sources.length ? `<div class="links">${a.sources.map(l => `<a href="${esc(l.url)}">${esc(l.name)}</a>`).join('')}</div>` : ''}
+      </li>`).join('') + '</ol>';
+  }
+  if (S.tips && S.tips.length) {
+    html += `<h2 class="pt-kind">What people say about each game</h2>
+      <div class="tbl-shell"><table class="st-tbl"><tbody>` + [...S.tips].sort((a, b) => GAMES.indexOf(GMAP[a.game]) - GAMES.indexOf(GMAP[b.game])).map(t =>
+        `<tr><th scope="row"><a class="gname" href="${W(GMAP[t.game].wiki)}">${esc(GMAP[t.game].t)}</a></th><td>${esc(t.text)}</td></tr>`).join('') + '</tbody></table></div>';
+  }
+  const filled = S.picks.filter(p => p.verdict || p.best_way || p.why);
+  if (filled.length) {
+    const rows = [...filled].sort((a, b) => (a.start_order ?? 999) - (b.start_order ?? 999) || GAMES.indexOf(GMAP[a.game]) - GAMES.indexOf(GMAP[b.game]));
+    html += `<h2 class="pt-kind">My recommendations</h2>
+      <div class="tbl-shell"><table class="st-tbl"><thead><tr><th>#</th><th>Game</th><th>Verdict</th><th>How to play it</th><th>Why</th></tr></thead><tbody>` +
+      rows.map(p => `<tr><td class="st-n">${p.start_order ?? ''}</td>
+        <td><a class="gname" href="${W(GMAP[p.game].wiki)}">${esc(GMAP[p.game].t)}</a></td>
+        <td>${p.verdict ? `<span class="st-verdict v-${esc(p.verdict)}">${esc(S.verdicts[p.verdict].label)}</span>` : ''}</td>
+        <td>${esc(p.best_way || '')}</td><td>${esc(p.why || '')}</td></tr>`).join('') + '</tbody></table></div>';
+  }
+  box.innerHTML = html || '<p class="st-intro">Nothing here yet.</p>';
+}
+
+const VIEWS = ['timeline', 'compact', 'table', 'patches', 'start'];
 function show(view) {
   if (!VIEWS.includes(view)) view = 'timeline';
   VIEWS.forEach(v => {
@@ -336,6 +372,7 @@ document.getElementById('btn-timeline').addEventListener('click', () => go('time
 document.getElementById('btn-table').addEventListener('click', () => go('table'));
 document.getElementById('btn-compact').addEventListener('click', () => go('compact'));
 document.getElementById('btn-patches').addEventListener('click', () => go('patches'));
+document.getElementById('btn-start').addEventListener('click', () => go('start'));
 document.getElementById('cpscroll').addEventListener('scroll', () => { if (!card.hidden) closeCard(); }, { passive: true });
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 
@@ -356,8 +393,8 @@ function loadH2C() {
 async function exportPng() {
   const btn = document.getElementById('btn-export'), label = btn.textContent;
   const view = VIEWS.find(v => !document.getElementById('view-' + v).hidden);
-  const names = { timeline: 'Timeline', compact: 'Compact timeline', table: 'Canon table', patches: 'Patches and enhancements' };
-  const srcSel = { timeline: '#track', compact: '#cptrack', table: '#tbl', patches: '#patches' }[view];
+  const names = { timeline: 'Timeline', compact: 'Compact timeline', table: 'Canon table', patches: 'Patches and enhancements', start: 'Where to start' };
+  const srcSel = { timeline: '#track', compact: '#cptrack', table: '#tbl', patches: '#patches', start: '#start' }[view];
   if (!card.hidden) closeCard();
   btn.disabled = true; btn.textContent = 'Exporting…';
   let wrap;
@@ -402,5 +439,5 @@ async function exportPng() {
 document.getElementById('btn-export').addEventListener('click', exportPng);
 
 /* ======================= INIT ======================= */
-renderThemes(); renderLede(); renderControls(); renderTimeline(); renderCompact(); renderTable(); renderPatches(); applyFilters();
+renderThemes(); renderLede(); renderControls(); renderTimeline(); renderCompact(); renderTable(); renderPatches(); renderStart(); applyFilters();
 show(location.hash.slice(1));

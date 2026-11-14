@@ -308,3 +308,30 @@ footer p { margin: 0; }
 .pt-card dt { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; padding-top: 2px; }
 .pt-card dd { margin: 0; }
 .pt-card .links { margin-top: 8px; font-size: .88rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+/* ---------- Where to start ---------- */
+.st-intro { color: var(--muted); max-width: 75ch; margin: 0 0 14px; }
+.st-rank { list-style: none; counter-reset: rank; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.st-card {
+  counter-increment: rank; position: relative; background: var(--panel); border: 1px solid var(--line);
+  border-left: 3px solid var(--gold); border-radius: 12px; padding: 14px 16px 14px 56px;
+}
+.st-card::before {
+  content: counter(rank); position: absolute; left: 14px; top: 12px; font-family: var(--display); font-size: 1.9rem;
+  line-height: 1; color: var(--gold);
+}
+.st-card h3 { font-family: var(--display); font-weight: 400; font-size: 1.2rem; line-height: 1.2; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.st-share { font-family: var(--body); font-size: .8rem; color: var(--muted); }
+.st-seq { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.st-arrow { color: var(--muted); font-size: .8rem; }
+.st-card p { margin: 8px 0; font-size: .95rem; }
+.st-card dl { margin: 8px 0; font-size: .88rem; display: grid; gap: 4px; }
+.st-card dt { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; }
+.st-card dd { margin: 0 0 4px; }
+.st-card .links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .86rem; }
+.st-tbl td, .st-tbl th { min-width: 0; }
+.st-tbl td:nth-child(4), .st-tbl td:nth-child(5) { min-width: 220px; }
+.st-n { font-family: var(--display); color: var(--gold); font-size: 1.1rem; text-align: center; }
+.st-verdict { display: inline-block; padding: 1px 10px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); font-size: .8rem; white-space: nowrap; }
+.st-verdict.v-start { background: var(--gold); color: var(--on-gold); }
+.st-verdict.v-skip { border-color: var(--line); color: var(--muted); }
