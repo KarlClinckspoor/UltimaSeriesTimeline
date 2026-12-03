@@ -39,9 +39,9 @@ links = [ { name = "Nuvie", url = "https://nuvie.sourceforge.net/" }, { name = "
 [[release]]
 year = 2026
 type = "decomp"
-label = "u6se-decompiled (Karl Clinckspoor)"
-note = "C and assembly sources that rebuild SAVAGE.EXE and GAME.EXE byte for byte equal to the GOG release, header and relocation table included. GAME.EXE was decompiled starting from u6-decompiled, since the game runs on the Ultima VI engine. INSTALL.EXE is not started; no playable port yet."
-links = [ { name = "GitHub", url = "https://github.com/KarlClinckspoor/u6se-decompiled" } ]
+label = "u6se-decompiled and native port (Karl Clinckspoor)"
+note = "C and assembly sources that rebuild SAVAGE.EXE and GAME.EXE byte for byte equal to the GOG release, decompiled starting from u6-decompiled since the game runs on the Ultima VI engine. The native port on SDL2 for Windows, Linux and macOS (Apple Silicon) plays the whole game, title to ending, with its AdLib music; 19 recorded DOS sessions replay identically in it. Optional fixes for ten faults of the original (among them Tristia's ending), off by default. Port version 1.0 released 2 December 2026."
+links = [ { name = "GitHub", url = "https://github.com/KarlClinckspoor/u6se-decompiled" }, { name = "Releases", url = "https://github.com/KarlClinckspoor/u6se-decompiled/releases" } ]
 
 [[release]]
 type = "fan"

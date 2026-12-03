@@ -139,7 +139,7 @@ links = [ { name = "Codex entry", url = "https://ultima6.ultimacodex.com/britann
 year = 2026
 type = "decomp"
 label = "Ultima VI native port (Karl Clinckspoor)"
-note = "Native Windows / Linux port on SDL2 built from the u6-decompiled sources, with GAME.EXE, U.EXE (title, intro, character creation) and END.EXE (the ending) decompiled. AdLib music through Nuked OPL3, and every session can be replayed exactly. In beta; the DOS build stays byte-identical. Also adds a readable branch with named functions and globals."
+note = "Native port on SDL2 for Windows, Linux and macOS (Apple Silicon), built from the u6-decompiled sources with GAME.EXE, U.EXE (title, intro, character creation) and END.EXE (the ending) decompiled: the whole game with its AdLib music (Nuked OPL3). 51 recorded DOS sessions replay identically in the port, and the DOS build still rebuilds byte for byte. Optional fixes for nineteen faults of the original and small enhancements, all off by default. Version 1.0 released 30 November 2026, after betas from October. Also adds a readable branch with named functions and globals."
 links = [ { name = "GitHub", url = "https://github.com/KarlClinckspoor/u6-decompiled" }, { name = "Releases", url = "https://github.com/KarlClinckspoor/u6-decompiled/releases" }, { name = "Port notes", url = "https://github.com/KarlClinckspoor/u6-decompiled/blob/main/docs/port/PORT.md" } ]
 
 [[release]]
