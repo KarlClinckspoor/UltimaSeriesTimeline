@@ -70,8 +70,8 @@ def validate_and_collect():
 
     for tid, t in types.items():
         need(t, ["label"], f"data/types.toml [{tid}]")
-        if t.get("shape") not in ("dot", "diamond"):
-            err(f"data/types.toml [{tid}]", '`shape` must be "dot" or "diamond"')
+        if t.get("edge") not in ("bold", "solid", "dashed", "plain"):
+            err(f"data/types.toml [{tid}]", '`edge` must be "bold", "solid", "dashed" or "plain"')
     for pid, p in plats.items():
         w = f"data/platforms.toml [{pid}]"
         need(p, ["name", "column", "original"], w)
@@ -82,7 +82,9 @@ def validate_and_collect():
     gids = []
     for i, g in enumerate(games):
         w = f"data/games.toml game #{i + 1} ({g.get('id', '?')})"
-        need(g, ["id", "ord", "title", "short", "era", "wiki", "query"], w)
+        need(g, ["id", "ord", "title", "short", "era", "wiki", "query", "color"], w)
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(g.get("color", ""))):
+            err(w, "`color` must be a hex colour like #1d4ed8")
         if g.get("id") in gids:
             err(w, "duplicate game id")
         gids.append(g.get("id"))

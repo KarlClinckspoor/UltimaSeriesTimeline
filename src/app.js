@@ -9,13 +9,13 @@ const CODEX = q => 'https://wiki.ultimacodex.com/index.php?search=' + encodeURIC
 const pairs = list => (list || []).map(l => [l.name, l.url || null]);
 
 const GAMES = D.games.map(g => ({
-  id: g.id, ord: g.ord, t: g.title, a: g.short, era: g.era, wiki: g.wiki, q: g.query,
+  id: g.id, ord: g.ord, t: g.title, a: g.short, era: g.era, wiki: g.wiki, q: g.query, c: g.color,
   buy: (g.buy || []).map(b => [b.name, b.url, !!b.free]),
 }));
 const GMAP = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
 const TYPES = Object.fromEntries(Object.entries(D.types).map(([id, t]) =>
-  [id, { l: t.label, c: `var(--t-${id})`, s: t.shape === 'diamond' ? 'dia' : 'dot' }]));
+  [id, { l: t.label, e: t.edge }]));
 
 const PLAT = Object.fromEntries(Object.entries(D.platforms).map(([id, p]) =>
   [id, { s: p.name, col: p.column, emu: pairs(p.emulators), hw: p.original, store: !!p.store }]));
@@ -53,7 +53,8 @@ const visible = x => state.types.has(x.type);
 
 /* ======================= HELPERS ======================= */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const typeColor = t => TYPES[t].c;
+const gameColor = g => GMAP[g].c;
+const edge = x => 'e-' + TYPES[x.type].e;   // outline by release type: e-bold, e-solid, e-dashed, e-plain
 const yearText = x => x.y == null ? 'Date unknown' : (x.c ? 'c. ' : '') + x.y;
 function platLabel(x) {
   if (x.p) return PLAT[x.p].s;
@@ -82,7 +83,7 @@ function renderLede() {
 function renderControls() {
   const wrap = document.getElementById('typechips');
   wrap.innerHTML = Object.entries(TYPES).map(([k, t]) =>
-    `<button type="button" class="tchip" data-type="${k}" aria-pressed="true" style="--c:${t.c}"><span class="mark ${t.s === 'dia' ? 'dia' : ''}"></span>${t.l}</button>`).join('');
+    `<button type="button" class="tchip" data-type="${k}" aria-pressed="true"><span class="swatch e-${t.e}"></span>${t.l}</button>`).join('');
   wrap.addEventListener('click', e => {
     const b = e.target.closest('.tchip'); if (!b) return;
     const k = b.dataset.type;
@@ -90,9 +91,20 @@ function renderControls() {
     b.setAttribute('aria-pressed', state.types.has(k));
     applyFilters(); renderTable(); renderCompact(); renderPatches();
   });
+  const key = document.getElementById('gamekey');
+  key.innerHTML = GAMES.map(g => `<button type="button" class="gk" data-g="${g.id}" style="--c:${g.c}" title="${esc(g.t)}">${esc(g.a)}</button>`).join('');
+  key.addEventListener('click', e => {
+    const b = e.target.closest('.gk'); if (!b) return;
+    sel.value = state.game === b.dataset.g ? '' : b.dataset.g;
+    sel.dispatchEvent(new Event('change'));
+  });
   const sel = document.getElementById('gamesel');
   sel.insertAdjacentHTML('beforeend', GAMES.map(g => `<option value="${g.id}">${esc(g.t)}</option>`).join(''));
-  sel.addEventListener('change', () => { state.game = sel.value; applyFilters(); renderTable(); renderCompact(); renderPatches(); });
+  sel.addEventListener('change', () => {
+    state.game = sel.value;
+    key.querySelectorAll('.gk').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === state.game));
+    applyFilters(); renderTable(); renderCompact(); renderPatches();
+  });
 }
 
 /* ======================= TIMELINE ======================= */
@@ -121,7 +133,7 @@ function renderTimeline() {
 }
 function chipHtml(x) {
   const t = chipText(x);
-  return `<a class="chip" href="${esc(primaryUrl(x))}" data-v="${x.id}" style="--c:${typeColor(x.type)}" title="${esc(GMAP[x.g].t + ' · ' + x.label + ' · ' + yearText(x))}"><span class="g">${esc(t.g)}</span><span class="p">${esc(t.p)}</span></a>`;
+  return `<a class="chip ${edge(x)}" href="${esc(primaryUrl(x))}" data-v="${x.id}" style="--c:${gameColor(x.g)}" title="${esc(GMAP[x.g].t + ' · ' + x.label + ' · ' + yearText(x))}"><span class="g">${esc(t.g)}</span><span class="p">${esc(t.p)}</span></a>`;
 }
 function applyFilters() {
   document.querySelectorAll('.chip').forEach(el => {
@@ -175,15 +187,15 @@ function renderCompact() {
   }
   let cards = '';
   items.forEach(it => {
-    const c = typeColor(it.type), left = it._x - 6;
+    const c = gameColor(it.g), left = it._x - 6, dash = TYPES[it.type].e === 'dashed';
     const top = it._side === 'a' ? axisTop - (it._lane + 1) * CP.lane + (CP.lane - CP.cardH) - 2
                                  : axisBot + it._lane * CP.lane + 2;
     const yEnd = it._side === 'a' ? top + CP.cardH : top;
     const dim = state.game && it.g !== state.game;
-    svg += `<line class="cp-lead${dim ? ' cp-dim' : ''}" stroke="${c}" x1="${it._x}" x2="${it._x}" y1="${axisY}" y2="${yEnd}"/>`;
+    svg += `<line class="cp-lead${dash ? ' dash' : ''}${dim ? ' cp-dim' : ''}" stroke="${c}" x1="${it._x}" x2="${it._x}" y1="${axisY}" y2="${yEnd}"/>`;
     svg += `<circle class="cp-dot${dim ? ' cp-dim' : ''}" fill="${c}" cx="${it._x}" cy="${axisY}" r="3.5"/>`;
     const t = chipText(it);
-    cards += `<a class="cpc${dim ? ' dim' : ''}" href="${esc(primaryUrl(it))}" data-v="${it.id}" style="--c:${c};left:${left}px;top:${top}px;width:${CP.cardW}px" title="${esc(GMAP[it.g].t + ' · ' + it.label + ' · ' + yearText(it))}"><span class="g">${esc(t.g)}</span><span class="p">${esc(t.p)}</span></a>`;
+    cards += `<a class="cpc ${edge(it)}${dim ? ' dim' : ''}" href="${esc(primaryUrl(it))}" data-v="${it.id}" style="--c:${c};left:${left}px;top:${top}px;width:${CP.cardW}px" title="${esc(GMAP[it.g].t + ' · ' + it.label + ' · ' + yearText(it))}"><span class="g">${esc(t.g)}</span><span class="p">${esc(t.p)}</span></a>`;
   });
   svg += '</svg>';
   track.style.width = width + 'px'; track.style.height = height + 'px';
@@ -203,13 +215,13 @@ function renderTable() {
     }
     const dim = state.game && state.game !== g.id ? ' style="opacity:.3"' : '';
     const first = V.filter(x => x.g === g.id && x.y != null).reduce((m, x) => Math.min(m, x.y), 9999);
-    let row = `<tr${dim}><th scope="row"><span class="ord">${g.ord}</span><a class="gname" href="${W(g.wiki)}">${esc(g.t)}</a><span class="gmeta">First released ${first} · <a href="${MOBY(g.q)}">MobyGames</a> · <a href="${CODEX(g.q)}">Codex</a></span></th>`;
+    let row = `<tr${dim}><th scope="row"><span class="ord" style="--c:${g.c}">${g.ord}</span><a class="gname" href="${W(g.wiki)}">${esc(g.t)}</a><span class="gmeta">First released ${first} · <a href="${MOBY(g.q)}">MobyGames</a> · <a href="${CODEX(g.q)}">Codex</a></span></th>`;
     COLS.forEach(([col]) => {
       const vs = V.filter(x => x.g === g.id && x.col === col && visible(x))
                   .sort((a, b) => (a.y ?? 9999) - (b.y ?? 9999));
       if (!vs.length) { row += '<td class="empty"></td>'; return; }
-      const nums = vs.map((x, i) => `<a class="vlink" href="${esc(primaryUrl(x))}" data-v="${x.id}" style="--c:${typeColor(x.type)}" title="${esc(x.label + ' · ' + yearText(x))}">${i + 1}</a>`).join('<span class="sep">,</span>');
-      const plats = vs.map((x, i) => `<span style="--c:${typeColor(x.type)}"><b>${i + 1}</b>${esc(platLabel(x))}${x.y ? ' ’' + String(x.y).slice(2) : ''}</span>`).join('');
+      const nums = vs.map((x, i) => `<a class="vlink ${edge(x)}" href="${esc(primaryUrl(x))}" data-v="${x.id}" style="--c:${g.c}" title="${esc(x.label + ' · ' + yearText(x))}">${i + 1}</a>`).join('<span class="sep">,</span>');
+      const plats = vs.map((x, i) => `<span class="${edge(x)}" style="--c:${g.c}"><b>${i + 1}</b>${esc(platLabel(x))}${x.y ? ' ’' + String(x.y).slice(2) : ''}</span>`).join('');
       const wide = ['jp','console','engine','decomp','fan'].includes(col) ? ' class="wide"' : '';
       row += `<td${wide}><div class="cell"><span class="br">[</span>${nums}<span class="br">]</span><span class="plat">${plats}</span></div></td>`;
     });
@@ -243,10 +255,10 @@ function openCard(x, anchor) {
     if (x.type !== 'fan' || x.needs)
       play.push(['Needs', 'Game data from a copy you own. Store copies below work.']);
   }
-  card.style.setProperty('--c', t.c);
+  card.style.setProperty('--c', g.c);
   card.innerHTML = `
     <button type="button" class="close" aria-label="Close card">×</button>
-    <div class="kick"><span class="mark ${t.s === 'dia' ? 'dia' : ''}" style="--c:${t.c}"></span>${esc(t.l)} · ${esc(yearText(x))}</div>
+    <div class="kick"><span class="swatch e-${t.e}"></span>${esc(t.l)} · ${esc(yearText(x))}</div>
     <h2 id="card-title">${esc(x.label)}</h2>
     <p class="sub">${esc(g.t)}${p ? ' · ' + esc(p.s) : ''}</p>
     <p class="note">${esc(x.note)}</p>
@@ -302,7 +314,7 @@ function renderPatches() {
     if (!mine.length) return '';
     return `<h2 class="pt-kind">${esc(k.label)}</h2><div class="pt-grid">` + mine.map(t => {
       const dim = state.game && !t.games.includes(state.game) ? ' dim' : '';
-      const games = t.games.map(g => `<span class="pt-game" title="${esc(GMAP[g].t)}">${esc(GMAP[g].a)}</span>`).join('');
+      const games = t.games.map(g => `<span class="pt-game" style="--c:${GMAP[g].c}" title="${esc(GMAP[g].t)}">${esc(GMAP[g].a)}</span>`).join('');
       return `<article class="pt-card${dim}">
         <h3><a href="${esc(t.links[0].url)}">${esc(t.name)}</a></h3>
         <div class="pt-games">${games}</div>

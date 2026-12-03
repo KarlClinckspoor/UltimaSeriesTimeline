@@ -1,34 +1,35 @@
 # Release types. Each release picks one of these ids as its `type`.
-# `shape` is "dot" (official releases) or "diamond" (recreations / fan work). Colours live in the CSS theme (--t-<id>).
+# `edge` is how a release of this type is outlined (releases are coloured by game, not by type):
+#   "bold" (original releases), "solid" (official ports), "dashed" (fan work), "plain" (a thin neutral outline).
 
 [orig]
 label = "Original release"
-shape = "dot"
+edge = "bold"
 
 [port]
 label = "Official port"
-shape = "dot"
+edge = "solid"
 
 [remake]
 label = "Remake"
-shape = "dot"
+edge = "plain"
 
 [console]
 label = "Console / handheld"
-shape = "dot"
+edge = "plain"
 
 [jp]
 label = "Japanese computer"
-shape = "dot"
+edge = "plain"
 
 [engine]
 label = "Engine recreation"
-shape = "diamond"
+edge = "dashed"
 
 [decomp]
 label = "Decompilation / PC port"
-shape = "diamond"
+edge = "dashed"
 
 [fan]
 label = "Fan remake / port"
-shape = "diamond"
+edge = "dashed"

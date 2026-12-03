@@ -86,7 +86,7 @@ links = [ { name = "Project page", url = "https://example.org/patch" } ]
 
 ## Add a game, platform or type
 
-Same idea: append a `[[game]]` block to `data/games.toml` (its position is its canon order) and create `data/releases/<id>.toml`; add a `[<id>]` table to `data/platforms.toml`; add one to `data/types.toml` and give it a `--t-<id>` colour in each theme in `src/style.css`.
+Same idea: append a `[[game]]` block to `data/games.toml` (its position is its canon order) with a `color` for it on the timelines (a dark ink that reads on the parchment) and create `data/releases/<id>.toml`; add a `[<id>]` table to `data/platforms.toml`; add one to `data/types.toml` with its `edge`: `bold` (original releases), `solid` (official ports), `dashed` (fan work) or `plain`.
 
 ## Check your change locally
 
