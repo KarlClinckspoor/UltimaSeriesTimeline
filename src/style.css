@@ -3,21 +3,18 @@
    To add a theme: copy a block below, change the data-theme name, and add it to
    THEMES in src/app.js. Every colour on the page comes from these variables.
    --------------------------------------------------------------------------- */
-/* Fonts and the parchment, from Ultima Cartographer (src/assets, inlined by build.py):
-   - "Underworld": Ultima Underworld's own pixel serif. Sharp only at whole multiples of 15px (15, 30, 45).
-   - "Alegreya Sans" by Juan Pablo del Peral, Huerta Tipográfica (SIL Open Font License, src/assets/AlegreyaSans-OFL.txt).
-   - parchment.png: a sheet torn at the edges, from the Underworld's blank automap, used as the frame of the views. */
-@font-face { font-family: "Underworld"; src: url(assets/underworld.woff2) format("woff2"); font-display: block; }
+/* Fonts, served with the page (src/assets, inlined by build.py; both SIL Open Font License):
+   - "Grenze Gotisch" (Omnibus-Type): a legible blackletter for titles and headings.
+   - "Alegreya Sans" (Huerta Tipográfica): the humanist sans of Ultima Cartographer, for the text. */
+@font-face { font-family: "Grenze Gotisch"; font-weight: 100 900; font-display: swap; src: url(assets/grenze-gotisch.woff2) format("woff2"); }
 @font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/alegreya-sans-400.woff2) format("woff2"); }
 @font-face { font-family: "Alegreya Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url(assets/alegreya-sans-400i.woff2) format("woff2"); }
 @font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/alegreya-sans-500.woff2) format("woff2"); }
 @font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/alegreya-sans-700.woff2) format("woff2"); }
 
 :root {
-  --display: "Underworld", Georgia, serif;
+  --display: "Grenze Gotisch", "Iowan Old Style", Georgia, serif;
   --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
-  /* The parchment's torn edge as a border: 16px slices drawn at 2x, pixels kept square. */
-  --sheet: url(assets/parchment.png) 16 / 32px / 0 round;
 }
 
 /* "Twilight": dusk-blue paper, soft gold leaf. The default. */
@@ -118,11 +115,10 @@ header.top { padding: 28px 0 14px; display: grid; gap: 14px; }
 .title-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
 h1 {
   font-family: var(--display); font-weight: 400; margin: 0;
-  font-size: 45px; line-height: 1.1;
+  font-size: clamp(2.2rem, 4.6vw, 3.2rem); line-height: 1.05;
   text-wrap: balance;
 }
-h1 .ankh { color: var(--gold); font-family: Georgia, serif; font-size: .8em; }
-@media (max-width: 640px) { h1 { font-size: 30px; } }
+h1 .ankh { color: var(--gold); }
 .lede { margin: 0; color: var(--muted); max-width: 70ch; }
 .lede strong { color: var(--text); font-weight: 500; }
 
@@ -155,9 +151,7 @@ select {
 .mark.dia { border-radius: 2px; transform: rotate(45deg); width: 9px; height: 9px; }
 
 /* ---------- Timeline ---------- */
-/* The views sit on parchment: the torn sheet's edge frames each one (see --sheet). */
-.tl-shell, .tbl-shell, .explore { border: 32px solid transparent; border-image: var(--sheet); background-clip: padding-box; filter: drop-shadow(2px 4px 6px var(--shadow)); }
-.tl-shell { margin-top: 10px; background-color: color-mix(in srgb, var(--panel) 80%, transparent); }
+.tl-shell { margin-top: 10px; }
 .tl-hint { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 16px; font-size: .85rem; color: var(--muted); border-bottom: 1px solid var(--line); }
 .tl-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-color: var(--line) transparent; }
 .tl-track { display: flex; align-items: stretch; min-height: 380px; padding: 18px 20px 0; width: max-content; }
@@ -171,7 +165,7 @@ select {
 }
 .yr .ylab {
   position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-  font-family: var(--display); font-size: 15px; color: var(--text); white-space: nowrap;
+  font-family: var(--display); font-size: 1.05rem; color: var(--text); white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .yr.empty .ylab { font-family: var(--body); font-size: .68rem; color: var(--muted); top: 14px; }
@@ -202,7 +196,7 @@ select {
 .cp-lead { stroke-width: 1; opacity: .55; }
 .cp-dot { stroke: var(--ink); stroke-width: 1.5; }
 .cp-year { position: absolute; transform: translateX(-50%); font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cp-year.major { font-family: var(--display); font-size: 15px; color: var(--text); }
+.cp-year.major { font-family: var(--display); font-size: .95rem; color: var(--text); }
 .cpc {
   --c: var(--t-port);
   position: absolute; display: flex; align-items: center; gap: 5px; height: 24px; padding: 0 7px 0 6px;
@@ -218,7 +212,7 @@ select {
 .cp-dim { opacity: .14; }
 
 /* ---------- Table ---------- */
-.tbl-shell { margin-top: 10px; background-color: color-mix(in srgb, var(--panel) 80%, transparent); overflow-x: auto; }
+.tbl-shell { overflow-x: auto; }
 table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: .9rem; }
 td { min-width: 112px; }
 td.wide { min-width: 170px; }
@@ -233,13 +227,13 @@ tbody th {
   border-right: 1px solid var(--line);
 }
 tbody tr.era td, tbody tr.era th {
-  background: var(--ink); color: var(--gold); font-family: var(--display); font-size: 15px; padding: 12px 10px 6px;
+  background: var(--ink); color: var(--gold); font-family: var(--display); font-size: 1.05rem; padding: 12px 10px 6px;
 }
 tbody tr.era th { position: sticky; left: 0; }
-.gname { font-family: var(--display); font-size: 15px; line-height: 1.25; display: block; color: var(--text); text-decoration: none; }
+.gname { font-family: var(--display); font-size: 1.12rem; line-height: 1.15; display: block; color: var(--text); text-decoration: none; }
 .gname:hover { color: var(--gold); }
 .gmeta { font-size: .78rem; color: var(--muted); }
-.ord { display: inline-block; min-width: 2.1em; color: var(--gold); font-variant-numeric: tabular-nums; font-family: var(--display); font-size: 15px; }
+.ord { display: inline-block; min-width: 2.1em; color: var(--gold); font-variant-numeric: tabular-nums; font-family: var(--display); }
 .cell { display: flex; flex-wrap: wrap; gap: 2px 0; align-items: baseline; }
 .br { color: var(--muted); }
 .vlink { color: var(--c, var(--gold)); font-weight: 700; text-decoration: none; padding: 0 1px; font-variant-numeric: tabular-nums; }
@@ -265,7 +259,7 @@ td.buy a { display: inline-block; margin: 0 8px 2px 0; white-space: nowrap; }
 }
 .card .close:hover { color: var(--text); background: var(--panel-2); }
 .card .kick { display: flex; align-items: center; gap: 8px; font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--c); }
-.card h2 { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.15; margin: 6px 28px 2px 0; text-wrap: balance; }
+.card h2 { font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.15; margin: 6px 28px 2px 0; text-wrap: balance; }
 .card .sub { color: var(--muted); margin: 0 0 10px; }
 .card .note { margin: 0 0 12px; }
 .card h3 { font-size: .74rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 14px 0 6px; font-weight: 500; }
@@ -280,7 +274,7 @@ td.buy a { display: inline-block; margin: 0 8px 2px 0; white-space: nowrap; }
 
 footer { color: var(--muted); font-size: .85rem; padding: 22px 0 40px; display: grid; gap: 8px; max-width: 95ch; }
 footer p { margin: 0; }
-.explore { margin: 26px 0 0; padding: 10px 14px; max-width: 95ch; background-color: var(--panel); font-size: .95rem; }
+.explore { margin: 26px 0 0; padding: 18px 24px; max-width: 95ch; font-size: .95rem; }
 .explore strong { color: var(--gold); }
 
 .view[hidden] { display: none; }
@@ -308,14 +302,14 @@ footer p { margin: 0; }
 
 /* ---------- Patches view ---------- */
 .pt-hint { margin: 10px 0 0; padding: 0 2px; border: 0; }
-.pt-kind { font-family: var(--display); font-weight: 400; font-size: 30px; color: var(--gold); margin: 22px 0 10px; }
+.pt-kind { font-family: var(--display); font-weight: 400; font-size: 1.3rem; color: var(--gold); margin: 22px 0 10px; }
 .pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
 .pt-card {
   background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 12px;
   padding: 14px 16px 14px; transition: opacity .15s ease;
 }
 .pt-card.dim { opacity: .22; }
-.pt-card h3 { font-family: var(--display); font-weight: 400; font-size: 15px; line-height: 1.3; margin: 0 0 6px; }
+.pt-card h3 { font-family: var(--display); font-weight: 400; font-size: 1.2rem; line-height: 1.15; margin: 0 0 6px; }
 .pt-card h3 a { color: var(--text); text-decoration: none; }
 .pt-card h3 a:hover { color: var(--gold); text-decoration: underline; }
 .pt-card p { margin: 8px 0; font-size: .95rem; }
@@ -325,3 +319,32 @@ footer p { margin: 0; }
 .pt-card dt { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; padding-top: 2px; }
 .pt-card dd { margin: 0; }
 .pt-card .links { margin-top: 8px; font-size: .88rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+/* ---------- Parchment ----------
+   The timelines, the table and the maps note sit on a sheet of parchment in every theme: paper colour with a fine
+   grain, edges browned and torn. The sheet is a ::before layer behind the content; #torn (an SVG filter in
+   index.html) roughens its outline, so the content itself stays sharp. Inside, the colours are ink on paper. */
+.paper {
+  position: relative; isolation: isolate; padding: 14px;
+  --ink: #e6d6ae;          /* era rows: a darker band of the paper */
+  --panel: #efe3c3;        /* the paper (sticky table cells need it opaque) */
+  --panel-2: #f7efd9;      /* labels laid on it */
+  --line: #cfba8d;
+  --text: #2e2215;
+  --muted: #6f5c43;
+  --gold: #8a5a12;
+  --gold-hover: #5f3d08;
+  --t-orig: #8a6410; --t-port: #6c6750; --t-remake: #ad521f; --t-console: #3a58b0;
+  --t-jp: #ad3a61; --t-engine: #2b7443; --t-decomp: #6a4cb8; --t-fan: #136b88;
+  color: var(--text);
+}
+.paper::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 250, 232, .55), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .18  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--panel);
+  box-shadow: inset 0 0 0 2px rgba(120, 82, 40, .55), inset 0 0 18px 6px rgba(150, 104, 52, .5), inset 0 0 60px rgba(160, 120, 70, .3);
+  filter: url(#torn) drop-shadow(2px 5px 6px rgba(0, 0, 0, .4));
+}
+.paper .tl-hint { border-bottom-color: var(--line); }
