@@ -56,6 +56,16 @@ status = "Under active development: v0.5.6 released 14 November 2026."
 links = [ { name = "GitHub", url = "https://github.com/theGreyWanderer-uc/tgwUltima9GL" }, { name = "Releases", url = "https://github.com/theGreyWanderer-uc/tgwUltima9GL/releases" } ]
 
 [[tool]]
+name = "U9 Revival"
+kind = "compat"
+games = ["u9"]
+by = "Fabiano Gelain"
+summary = "Replacement glide2x.dll and launcher for the Steam and GOG Ultima IX (1.19): a Direct3D 11 renderer with native resolution, Hor+ widescreen, a steady 60 fps at the full draw distance, ambient occlusion, screen-space bounced light, character shadows and new water, every effect switchable. Also fixes long-standing bugs in memory. No game file is changed on disk; removing the files restores nGlide."
+needs = "The Steam or GOG release of Ultima IX (1.19 u9.exe), Windows 10 or 11 and a Direct3D 11 GPU."
+status = "Beta 0.8.2, 3 December 2026; first release (0.8.0 beta) 1 December 2026."
+links = [ { name = "GitHub", url = "https://github.com/Fabiano-Gelain/U9Revival" }, { name = "Website", url = "https://fabiano-gelain.github.io/U9Revival/" }, { name = "Releases", url = "https://github.com/Fabiano-Gelain/U9Revival/releases" } ]
+
+[[tool]]
 name = "GOG Ultima IX updates"
 kind = "compat"
 games = ["u9"]
@@ -92,14 +102,32 @@ status = "Listed 8 September 2020 (checked November 2026)."
 links = [ { name = "Ultima VII updates (Codex)", url = "https://ultima7.ultimacodex.com/category/game-updates" } ]
 
 [[tool]]
+name = "Ultima 2 Upgrade (Exodus Project)"
+kind = "features"
+games = ["u2"]
+by = "Voyager Dragon"
+summary = "Patch for the PC Ultima II: switchable CGA, emulated CGA composite and EGA modes with new tilesets (including a Commodore 64 theme), saving aboard vehicles and in space, restore and exit hotkeys, a frame limiter, optional stat choice at the hotel, and fixes for several original bugs. Includes the older map and speed fan patches. Runs in DOSBox; the patcher has a Windows version."
+status = "Release 2.1, 15 June 2018 (checked December 2026)."
+links = [ { name = "Project page", url = "https://exodus.voyd.net/projects/ultima2/" }, { name = "Downloads", url = "https://exodus.voyd.net/downloads/" } ]
+
+[[tool]]
+name = "Ultima 3 Upgrade (Exodus Project)"
+kind = "features"
+games = ["u3"]
+by = "Voyager Dragon"
+summary = "Patch for the PC Ultima III: VGA, EGA, emulated CGA composite and CGA modes, MIDI music arranged from the C64 and Apple II versions, moon icons, properly timed sound effects, a frame limiter and balance fixes, each switchable. Bundles Sosaria Mod, which redraws the overworld as Ultima I's Lands of Lord British."
+status = "Release 3.3, 15 March 2018 (checked December 2026)."
+links = [ { name = "Project page", url = "https://exodus.voyd.net/projects/ultima3/" }, { name = "Sosaria Mod", url = "https://exodus.voyd.net/projects/sosaria-mod/" }, { name = "Downloads", url = "https://exodus.voyd.net/downloads/" } ]
+
+[[tool]]
 name = "Ultima V Upgrade Patch"
 kind = "audio"
 games = ["u5"]
 by = "Voyager Dragon"
 summary = "Adds music to the IBM PC version of Ultima V, matching the Apple II and Commodore versions at better quality, and the Amiga song in character creation. Meant for DOSBox."
 needs = "Your own copy of the MS-DOS game, plus a DPMI substitute (csdpmi5b) in the game folder because the setup program needs DPMI."
-status = "Undated wiki page, last edited March 2025; newer DOSBox builds may not need the DPMI substitute."
-links = [ { name = "Codex wiki", url = "https://www.wiki.ultimacodex.com/wiki/Ultima_V_Upgrade_Patch" } ]
+status = "Release 1.0, 21 August 2001, from the Exodus Project (checked December 2026); newer DOSBox builds may not need the DPMI substitute."
+links = [ { name = "Exodus Project page", url = "https://exodus.voyd.net/projects/ultima5/" }, { name = "Codex wiki", url = "https://www.wiki.ultimacodex.com/wiki/Ultima_V_Upgrade_Patch" } ]
 
 [[tool]]
 name = "Ultima Underworld General MIDI Patches"
