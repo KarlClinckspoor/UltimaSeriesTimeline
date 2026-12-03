@@ -4,16 +4,16 @@
    THEMES in src/app.js. Every colour on the page comes from these variables.
    --------------------------------------------------------------------------- */
 /* Fonts, served with the page (src/assets, inlined by build.py; both SIL Open Font License):
-   - "Grenze Gotisch" (Omnibus-Type): a legible blackletter for titles and headings.
+   - "Jacquard 24" (Sarah Cadigan-Fried): a blackletter on a 24-pixel grid, for titles and headings.
    - "Alegreya Sans" (Huerta Tipográfica): the humanist sans of Ultima Cartographer, for the text. */
-@font-face { font-family: "Grenze Gotisch"; font-weight: 100 900; font-display: swap; src: url(assets/grenze-gotisch.woff2) format("woff2"); }
+@font-face { font-family: "Jacquard 24"; font-weight: 400; font-display: swap; src: url(assets/jacquard-24.woff2) format("woff2"); }
 @font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/alegreya-sans-400.woff2) format("woff2"); }
 @font-face { font-family: "Alegreya Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url(assets/alegreya-sans-400i.woff2) format("woff2"); }
 @font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/alegreya-sans-500.woff2) format("woff2"); }
 @font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/alegreya-sans-700.woff2) format("woff2"); }
 
 :root {
-  --display: "Grenze Gotisch", "Iowan Old Style", Georgia, serif;
+  --display: "Jacquard 24", "Iowan Old Style", Georgia, serif;
   --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -115,10 +115,11 @@ header.top { padding: 28px 0 14px; display: grid; gap: 14px; }
 .title-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
 h1 {
   font-family: var(--display); font-weight: 400; margin: 0;
-  font-size: clamp(2.2rem, 4.6vw, 3.2rem); line-height: 1.05;
+  font-size: 48px; line-height: 1.05;
   text-wrap: balance;
 }
-h1 .ankh { color: var(--gold); }
+h1 .ankh { color: var(--gold); font-family: Georgia, serif; font-size: .75em; }
+@media (max-width: 640px) { h1 { font-size: 36px; } }
 .lede { margin: 0; color: var(--muted); max-width: 70ch; }
 .lede strong { color: var(--text); font-weight: 500; }
 
@@ -165,7 +166,7 @@ select {
 }
 .yr .ylab {
   position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-  font-family: var(--display); font-size: 1.05rem; color: var(--text); white-space: nowrap;
+  font-family: var(--display); font-size: 24px; line-height: 1; color: var(--text); white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .yr.empty .ylab { font-family: var(--body); font-size: .68rem; color: var(--muted); top: 14px; }
@@ -196,7 +197,7 @@ select {
 .cp-lead { stroke-width: 1; opacity: .55; }
 .cp-dot { stroke: var(--ink); stroke-width: 1.5; }
 .cp-year { position: absolute; transform: translateX(-50%); font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cp-year.major { font-family: var(--display); font-size: .95rem; color: var(--text); }
+.cp-year.major { font-family: var(--display); font-size: 24px; line-height: 1; color: var(--text); }
 .cpc {
   --c: var(--t-port);
   position: absolute; display: flex; align-items: center; gap: 5px; height: 24px; padding: 0 7px 0 6px;
@@ -227,13 +228,13 @@ tbody th {
   border-right: 1px solid var(--line);
 }
 tbody tr.era td, tbody tr.era th {
-  background: var(--ink); color: var(--gold); font-family: var(--display); font-size: 1.05rem; padding: 12px 10px 6px;
+  background: var(--ink); color: var(--gold); font-family: var(--display); font-size: 24px; padding: 10px 10px 4px;
 }
 tbody tr.era th { position: sticky; left: 0; }
-.gname { font-family: var(--display); font-size: 1.12rem; line-height: 1.15; display: block; color: var(--text); text-decoration: none; }
+.gname { font-family: var(--display); font-size: 24px; line-height: 1; display: block; color: var(--text); text-decoration: none; }
 .gname:hover { color: var(--gold); }
 .gmeta { font-size: .78rem; color: var(--muted); }
-.ord { display: inline-block; min-width: 2.1em; color: var(--gold); font-variant-numeric: tabular-nums; font-family: var(--display); }
+.ord { display: inline-block; min-width: 2.1em; color: var(--gold); font-variant-numeric: tabular-nums; font-family: var(--display); font-size: 24px; line-height: 1; }
 .cell { display: flex; flex-wrap: wrap; gap: 2px 0; align-items: baseline; }
 .br { color: var(--muted); }
 .vlink { color: var(--c, var(--gold)); font-weight: 700; text-decoration: none; padding: 0 1px; font-variant-numeric: tabular-nums; }
@@ -259,7 +260,7 @@ td.buy a { display: inline-block; margin: 0 8px 2px 0; white-space: nowrap; }
 }
 .card .close:hover { color: var(--text); background: var(--panel-2); }
 .card .kick { display: flex; align-items: center; gap: 8px; font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--c); }
-.card h2 { font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.15; margin: 6px 28px 2px 0; text-wrap: balance; }
+.card h2 { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 6px 28px 2px 0; text-wrap: balance; }
 .card .sub { color: var(--muted); margin: 0 0 10px; }
 .card .note { margin: 0 0 12px; }
 .card h3 { font-size: .74rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 14px 0 6px; font-weight: 500; }
@@ -302,14 +303,14 @@ footer p { margin: 0; }
 
 /* ---------- Patches view ---------- */
 .pt-hint { margin: 10px 0 0; padding: 0 2px; border: 0; }
-.pt-kind { font-family: var(--display); font-weight: 400; font-size: 1.3rem; color: var(--gold); margin: 22px 0 10px; }
+.pt-kind { font-family: var(--display); font-weight: 400; font-size: 48px; line-height: 1; color: var(--gold); margin: 22px 0 10px; }
 .pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
 .pt-card {
   background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 12px;
   padding: 14px 16px 14px; transition: opacity .15s ease;
 }
 .pt-card.dim { opacity: .22; }
-.pt-card h3 { font-family: var(--display); font-weight: 400; font-size: 1.2rem; line-height: 1.15; margin: 0 0 6px; }
+.pt-card h3 { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 0 0 6px; }
 .pt-card h3 a { color: var(--text); text-decoration: none; }
 .pt-card h3 a:hover { color: var(--gold); text-decoration: underline; }
 .pt-card p { margin: 8px 0; font-size: .95rem; }

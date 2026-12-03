@@ -378,7 +378,7 @@ async function exportPng() {
     wrap = document.createElement('div');
     wrap.style.cssText = 'position:fixed;left:0;top:0;z-index:-1;width:max-content;padding:28px 32px 24px;pointer-events:none;'
       + 'background:' + getComputedStyle(document.body).backgroundColor + ';color:var(--text);font-family:var(--body)';
-    wrap.innerHTML = `<div style="font-family:var(--display);font-size:2rem;line-height:1.1">☥ ${esc(SITE.title)}</div>`
+    wrap.innerHTML = `<div style="font-family:var(--display);font-size:48px;line-height:1.05">☥ ${esc(SITE.title)}</div>`
       + `<div style="color:var(--muted);margin:4px 0 16px">${esc(sub)}</div>`;
     wrap.appendChild(clone);
     wrap.insertAdjacentHTML('beforeend', `<div style="color:var(--muted);font-size:.85rem;margin-top:14px">${esc(location.origin + location.pathname)}</div>`);
