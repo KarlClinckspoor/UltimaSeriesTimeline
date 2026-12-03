@@ -103,3 +103,10 @@ type = "engine"
 label = "PaganRebuild"
 note = "Newly written Rust engine that plays Ultima VIII from the original data without DOSBox, with improvements you can switch on and off and optional orchestral album music. Windows 64-bit; Linux and macOS are untested. First released in November 2026. Credits the ScummVM (Pentagram) work as its base. GPL-3.0-or-later."
 links = [ { name = "Project page", url = "https://scareglow23.github.io/PaganRebuild/" }, { name = "GitHub", url = "https://github.com/scareglow23/PaganRebuild" }, { name = "Releases", url = "https://github.com/scareglow23/PaganRebuild/releases/latest" } ]
+
+[[release]]
+year = 2026
+type = "engine"
+label = "Open Ultima8"
+note = "New Rust engine that runs the original game's data and usecode scripts natively on Linux, Windows and macOS, and on handhelds such as the Steam Deck and ROG Ally. Aims to play exactly like the original and loads its saves; adds upscalers, smooth zoom, controller support and an optional switch that restores unlinked content. First release November 2026, v0.7.10 on 2 December 2026. GPL-3.0-or-later."
+links = [ { name = "GitHub", url = "https://github.com/fswolf/open-ultima8" }, { name = "Releases", url = "https://github.com/fswolf/open-ultima8/releases/latest" }, { name = "Gameplay video", url = "https://youtu.be/ZoKZ4VHBxGg" } ]

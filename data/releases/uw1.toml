@@ -102,3 +102,10 @@ type = "engine"
 label = "Underworld Revisited"
 note = "PQMarine's open-source Unity reimplementation for Windows and Linux, fully playable from character creation to the ending and checked against the original (rules verified against Underworld Exhumed). Saves work both ways with DOS. First release 0.1.0 on 2 October 2026; can replace the game's launch on Steam."
 links = [ { name = "Project site", url = "https://pqmarine.github.io/" }, { name = "GitHub", url = "https://github.com/PQMarine/UnderworldRevisited" }, { name = "Releases", url = "https://github.com/PQMarine/UnderworldRevisited/releases/latest" } ]
+
+[[release]]
+year = 2026
+type = "decomp"
+label = "uwr"
+note = "Windows and Linux port in C that runs the Underworld Exhumed decompiled code as its rules core, with its own Vulkan (or Direct3D 12) renderer: hardware ray tracing, DLSS, upscaled and relief-mapped textures, simulated fog and smoke, and spatial MT-32 sound with Steam Audio. Every change from the original can be switched off in the Esc menu. First preview release 17 November 2026; building it needs the Exhumed source. MIT."
+links = [ { name = "GitHub", url = "https://github.com/Balderding/uwr" }, { name = "Releases", url = "https://github.com/Balderding/uwr/releases" } ]
