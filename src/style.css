@@ -265,6 +265,8 @@ td.buy a { display: inline-block; margin: 0 8px 2px 0; white-space: nowrap; }
 
 footer { color: var(--muted); font-size: .85rem; padding: 22px 0 40px; display: grid; gap: 8px; max-width: 95ch; }
 footer p { margin: 0; }
+.explore { margin: 26px 0 0; padding: 14px 18px; max-width: 95ch; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: .95rem; }
+.explore strong { color: var(--gold); }
 
 .view[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .chip { transition: none; } .chip:hover { transform: none; } }
