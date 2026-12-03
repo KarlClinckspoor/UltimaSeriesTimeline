@@ -18,7 +18,7 @@ No time for that? [Open an issue](../../issues/new/choose) instead: "Add a relea
 
 ## Add a release
 
-Open `data/releases/<game id>.toml` (ids: `akal u1 u2 u3 u4 u5 u6 se md uw1 u7 uw2 si u8 u9 drash rov1 rov2`) and add a block at the end:
+Open `data/releases/<game id>.toml` (ids: `akal u1 drash u2 u3 u4 u5 u6 se md uw1 u7 uw2 si u8 u9 rov1 rov2`) and add a block at the end:
 
 ```toml
 [[release]]

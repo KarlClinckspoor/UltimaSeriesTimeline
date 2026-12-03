@@ -24,6 +24,16 @@ query = "Ultima I"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_1" }, { name = "Steam", url = "https://store.steampowered.com/app/3067480/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
+id = "drash"
+ord = "I·a"
+title = "Ultima: Escape from Mt. Drash"
+short = "Drash"
+era = "Age of Darkness"
+wiki = "Ultima:_Escape_from_Mt._Drash"
+query = "Escape from Mt. Drash"
+buy = []
+
+[[game]]
 id = "u2"
 ord = "II"
 title = "Ultima II: The Revenge of the Enchantress"
@@ -152,16 +162,6 @@ era = "Age of Armageddon"
 wiki = "Ultima_IX:_Ascension"
 query = "Ultima IX Ascension"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_9_ascension" }, { name = "Steam", url = "https://store.steampowered.com/app/3067560/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
-
-[[game]]
-id = "drash"
-ord = "Drash"
-title = "Ultima: Escape from Mt. Drash"
-short = "Drash"
-era = "Other spin-offs (no fixed place in the chronology)"
-wiki = "Ultima:_Escape_from_Mt._Drash"
-query = "Escape from Mt. Drash"
-buy = []
 
 [[game]]
 id = "rov1"
