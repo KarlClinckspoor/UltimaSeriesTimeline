@@ -9,6 +9,13 @@ label = "VIC-20 (Sierra On-Line, cassette)"
 note = "Keith Zabalaoui's timed escape from randomly generated 3D dungeons, written in BASIC with assembly routines and needing an 8K or 16K RAM expansion. Sierra made about 3,000 copies; a complete copy sold for US$3,605 in 2004, and counterfeits exist. Only loosely tied to the series."
 
 [[release]]
+year = 2003
+type = "decomp"
+label = "Escape from Mount Drash PC port (Kasper Fauerby)"
+note = "Port for Windows in C++ and SDL, translated partly from the original BASIC (annotated with Michael Fink of Underworld Adventures) and keeping its algorithms; the title, monster and maze graphics are drawn from the original's PETSCII strings. No music. Comes with its source code and a Windows binary. GPL-2.0."
+links = [ { name = "Download (zip, source and binary)", url = "https://peroxide.dk/drash/mtdrash.zip" } ]
+
+[[release]]
 year = 2025
 approx = true
 type = "fan"
@@ -22,3 +29,10 @@ type = "fan"
 label = "Mt. Drash: The Roguelike (DrashRL)"
 note = "Java roguelike remake of Escape from Mt. Drash by Slashie, with VGA-style and DragonUI interfaces."
 links = [ { name = "DrashRL website", url = "https://slashie.net/info/drashrl.html" }, { name = "Codex wiki", url = "https://wiki.ultimacodex.com/wiki/Mt._Drash:_The_Roguelike" } ]
+
+[[release]]
+year = 2026
+type = "decomp"
+label = "Mt. Drash WebAssembly port (Karl Clinckspoor, private)"
+note = "Reimplementation in C11 translated from the original BASIC, its interrupt routine (music, countdown, exit colour) and the VIC-20 screen editor, checked against the original running in VICE: identical screens, RNG state and variables at every checkpoint, and timing within 0.1% over long games. Builds a single-file web version that plays offline with keyboard or touch. The repository is private and not publicly available, because the web build contains the game data."
+links = [ { name = "GitHub (private, not public)", url = "https://github.com/KarlClinckspoor/mtdrash" } ]
