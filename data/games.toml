@@ -1,5 +1,6 @@
 # Games, in canon order (this is the row order of the canon table).
 # `era` groups consecutive rows. `ord` is the label shown in front of the title.
+# `color` is the game's colour on the timelines and in the table (an ink that reads on the parchment, #rrggbb).
 # `wiki` = Wikipedia page slug, `query` = search term for MobyGames / Ultima Codex.
 # Add releases for a game in data/releases/<id>.toml.
 
@@ -11,6 +12,7 @@ short = "Akalabeth"
 era = "Prologue"
 wiki = "Akalabeth:_World_of_Doom"
 query = "Akalabeth"
+color = "#6b4a2b"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/akalabeth_world_of_doom", free = true } ]
 
 [[game]]
@@ -21,6 +23,7 @@ short = "U1"
 era = "Age of Darkness"
 wiki = "Ultima_I:_The_First_Age_of_Darkness"
 query = "Ultima I"
+color = "#a3261c"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_1" }, { name = "Steam", url = "https://store.steampowered.com/app/3067480/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -31,6 +34,7 @@ short = "Drash"
 era = "Age of Darkness"
 wiki = "Ultima:_Escape_from_Mt._Drash"
 query = "Escape from Mt. Drash"
+color = "#80601a"
 buy = []
 
 [[game]]
@@ -41,6 +45,7 @@ short = "U2"
 era = "Age of Darkness"
 wiki = "Ultima_II:_The_Revenge_of_the_Enchantress"
 query = "Ultima II"
+color = "#b03a0a"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_2" }, { name = "Steam", url = "https://store.steampowered.com/app/3067490/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -51,6 +56,7 @@ short = "U3"
 era = "Age of Darkness"
 wiki = "Ultima_III:_Exodus"
 query = "Ultima III"
+color = "#9d174d"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_3" }, { name = "Steam", url = "https://store.steampowered.com/app/3067500/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -61,6 +67,7 @@ short = "U4"
 era = "Age of Enlightenment"
 wiki = "Ultima_IV:_Quest_of_the_Avatar"
 query = "Ultima IV"
+color = "#1d4ed8"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_iv_quest_of_the_avatar" }, { name = "Steam", url = "https://store.steampowered.com/app/3067510/" }, { name = "EA app", url = "https://www.ea.com/games/ultima/ultima-4-quest-of-the-avatar" } ]
 
 [[game]]
@@ -71,6 +78,7 @@ short = "U5"
 era = "Age of Enlightenment"
 wiki = "Ultima_V:_Warriors_of_Destiny"
 query = "Ultima V"
+color = "#0c5f97"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_v" }, { name = "Steam", url = "https://store.steampowered.com/app/3067520/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -81,6 +89,7 @@ short = "U6"
 era = "Age of Enlightenment"
 wiki = "Ultima_VI:_The_False_Prophet"
 query = "Ultima VI"
+color = "#4338ca"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_vi" }, { name = "Steam", url = "https://store.steampowered.com/app/3067530/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -91,6 +100,7 @@ short = "SE"
 era = "Spin-offs between VI and VII"
 wiki = "Worlds_of_Ultima:_The_Savage_Empire"
 query = "Savage Empire"
+color = "#276b2a"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/worlds_of_ultima_the_savage_empire", free = true } ]
 
 [[game]]
@@ -101,6 +111,7 @@ short = "MD"
 era = "Spin-offs between VI and VII"
 wiki = "Martian_Dreams"
 query = "Martian Dreams"
+color = "#57650c"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_worlds_of_adventure_2_martian_dreams", free = true } ]
 
 [[game]]
@@ -111,6 +122,7 @@ short = "UW1"
 era = "Spin-offs between VI and VII"
 wiki = "Ultima_Underworld:_The_Stygian_Abyss"
 query = "Ultima Underworld"
+color = "#0b675f"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_underworld_1" }, { name = "Steam", url = "https://store.steampowered.com/app/3067580/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -121,6 +133,7 @@ short = "U7"
 era = "Age of Armageddon"
 wiki = "Ultima_VII:_The_Black_Gate"
 query = "Ultima VII Black Gate"
+color = "#7e22ce"
 buy = [ { name = "GOG (Complete)", url = "https://www.gog.com/en/game/ultima_7_complete" }, { name = "Steam", url = "https://store.steampowered.com/app/3067540/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -131,6 +144,7 @@ short = "UW2"
 era = "Age of Armageddon"
 wiki = "Ultima_Underworld_II:_Labyrinth_of_Worlds"
 query = "Ultima Underworld II"
+color = "#0b6580"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_underworld_2" }, { name = "Steam", url = "https://store.steampowered.com/app/3067590/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -141,6 +155,7 @@ short = "SI"
 era = "Age of Armageddon"
 wiki = "Ultima_VII_Part_Two:_Serpent_Isle"
 query = "Serpent Isle"
+color = "#a21caf"
 buy = [ { name = "GOG (Complete)", url = "https://www.gog.com/en/game/ultima_7_complete" }, { name = "Steam", url = "https://store.steampowered.com/app/3067540/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -151,6 +166,7 @@ short = "U8"
 era = "Age of Armageddon"
 wiki = "Ultima_VIII:_Pagan"
 query = "Ultima VIII Pagan"
+color = "#b4380f"
 buy = [ { name = "GOG (Gold)", url = "https://www.gog.com/en/game/ultima_8_gold_edition" }, { name = "Steam", url = "https://store.steampowered.com/app/3067550/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -161,6 +177,7 @@ short = "U9"
 era = "Age of Armageddon"
 wiki = "Ultima_IX:_Ascension"
 query = "Ultima IX Ascension"
+color = "#5b3fa6"
 buy = [ { name = "GOG", url = "https://www.gog.com/en/game/ultima_9_ascension" }, { name = "Steam", url = "https://store.steampowered.com/app/3067560/" }, { name = "EA app", url = "https://www.ea.com/games/ultima" } ]
 
 [[game]]
@@ -171,6 +188,7 @@ short = "RoV"
 era = "Other spin-offs (no fixed place in the chronology)"
 wiki = "Ultima:_Runes_of_Virtue"
 query = "Runes of Virtue"
+color = "#5c6b1f"
 buy = []
 
 [[game]]
@@ -181,4 +199,5 @@ short = "RoV2"
 era = "Other spin-offs (no fixed place in the chronology)"
 wiki = "Ultima:_Runes_of_Virtue_II"
 query = "Runes of Virtue II"
+color = "#475569"
 buy = []

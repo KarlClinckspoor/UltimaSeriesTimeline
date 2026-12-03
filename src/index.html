@@ -14,14 +14,12 @@
   document.documentElement.dataset.theme = t;
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /*__STYLE__*/
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="torn" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="4" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="wrap">
   <header class="top">
     <div class="title-row">
@@ -43,6 +41,10 @@
     <div class="controls">
       <span class="lab">Show</span>
       <div class="typechips" id="typechips"></div>
+    </div>
+    <div class="controls">
+      <span class="lab">Games</span>
+      <div class="gamekey" id="gamekey" role="group" aria-label="Game colours; select one to highlight it"></div>
       <label class="lab" for="gamesel">Highlight game</label>
       <select id="gamesel"><option value="">All games</option></select>
     </div>
@@ -51,27 +53,34 @@
   <noscript><p class="lede">This page needs JavaScript to draw the timeline. The data is in plain text in the project's <code>data/</code> folder.</p></noscript>
 
   <section class="view" id="view-timeline" aria-label="Release timeline">
-    <div class="tl-shell">
+    <div class="tl-shell paper">
       <div class="tl-hint"><span id="hint-tl"></span><span id="undated"></span></div>
       <div class="tl-scroll" id="tlscroll"><div class="tl-track" id="track"></div></div>
     </div>
   </section>
 
   <section class="view" id="view-compact" aria-label="Compact release timeline" hidden>
-    <div class="tl-shell">
+    <div class="tl-shell paper">
       <div class="tl-hint"><span>Each dot is a release on a compressed year scale; its card sits above or below on a leader line. Select a card to open it.</span><span id="cp-count"></span></div>
       <div class="tl-scroll" id="cpscroll"><div class="cp-track" id="cptrack"></div></div>
     </div>
   </section>
 
   <section class="view" id="view-table" aria-label="Canon order table" hidden>
-    <div class="tbl-shell"><table id="tbl"></table></div>
+    <div class="paper tl-shell"><div class="tbl-shell"><table id="tbl"></table></div></div>
   </section>
 
   <section class="view" id="view-patches" aria-label="Patches and enhancements" hidden>
     <p class="tl-hint pt-hint">Tools that patch, fix or enhance the original games. All need your own copy of the game; none distributes game files. The “Highlight game” menu dims tools that don't apply.</p>
     <div id="patches"></div>
   </section>
+
+  <aside class="explore paper">
+    <strong>Explore the maps.</strong> Wander the worlds of these games, from Sosaria to Britannia and beyond, in
+    <a href="https://karlclinckspoor.github.io/UltimaCartographer/">Ultima Cartographer</a>: interactive maps built from the games' own data.
+    <br><strong>Learn more.</strong> For news, history and lore of every game, visit
+    <a href="https://ultimacodex.com/">The Ultima Codex</a> and the <a href="https://wiki.ultimacodex.com/">Ultima Codex Wiki</a>.
+  </aside>
 
   <footer id="footer"></footer>
   <footer class="contribute">
