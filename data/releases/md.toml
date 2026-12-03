@@ -15,3 +15,10 @@ type = "engine"
 label = "Nuvie (partial support)"
 note = "Nuvie also targets the Ultima VI-engine spin-offs, with less complete support than for Ultima VI."
 links = [ { name = "Nuvie", url = "https://nuvie.sourceforge.net/" }, { name = "ScummVM", url = "https://www.scummvm.org/" } ]
+
+[[release]]
+year = 2026
+type = "decomp"
+label = "u6md-decompiled and native port (Karl Clinckspoor)"
+note = "C and assembly sources that rebuild MARTIAN.EXE and GAME.EXE (with its 17 overlays) byte for byte equal to the GOG release, using the method and tools of the Savage Empire decompilation. A native SDL2 port in the style of the Ultima VI and Savage Empire ports is nearly ready on the repository's portable branch (December 2026); no release yet."
+links = [ { name = "GitHub", url = "https://github.com/KarlClinckspoor/u6md-decompiled" }, { name = "Port notes (portable branch)", url = "https://github.com/KarlClinckspoor/u6md-decompiled/blob/portable/docs/port/MARTIAN.md" } ]
