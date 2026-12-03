@@ -33,6 +33,6 @@ links = [ { name = "DrashRL website", url = "https://slashie.net/info/drashrl.ht
 [[release]]
 year = 2026
 type = "decomp"
-label = "Mt. Drash WebAssembly port (Karl Clinckspoor, private)"
+label = "Mt. Drash WebAssembly port, private repository (Karl Clinckspoor)"
 note = "Reimplementation in C11 translated from the original BASIC, its interrupt routine (music, countdown, exit colour) and the VIC-20 screen editor, checked against the original running in VICE: identical screens, RNG state and variables at every checkpoint, and timing within 0.1% over long games. Builds a single-file web version that plays offline with keyboard or touch. The repository is private and not publicly available, because the web build contains the game data."
 links = [ { name = "GitHub (private, not public)", url = "https://github.com/KarlClinckspoor/mtdrash" } ]
