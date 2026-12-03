@@ -15,6 +15,7 @@ No time for that? [Open an issue](../../issues/new/choose) instead: "Add a relea
 | `data/types.toml` | The release types (original, port, engine recreation, …). |
 | `data/site.toml` | Title, intro line, footer text, table columns. |
 | `src/` | Page template, styles (`style.css`, with the colour themes) and script. |
+| `src/assets/` | Fonts and the parchment frame, inlined into the page at build time (sources in its README). |
 
 ## Add a release
 

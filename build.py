@@ -6,7 +6,9 @@
 
 Needs Python 3.11+ (tomllib). No other dependencies.
 """
+import base64
 import json
+import re
 import sys
 import tomllib
 from html import escape
@@ -225,6 +227,18 @@ def update_marked(path, start, end, body):
     return True
 
 
+
+MIME = {".png": "image/png", ".woff2": "font/woff2"}
+
+
+def inline_assets(css):
+    """Replace each url(assets/<file>) in the stylesheet with a data: URI, so dist/index.html stays one file."""
+    def data_uri(m):
+        f = SRC / "assets" / m.group(1)
+        return f"url(data:{MIME[f.suffix]};base64,{base64.b64encode(f.read_bytes()).decode()})"
+    return re.sub(r"url\(assets/([\w.-]+)\)", data_uri, css)
+
+
 def main(check_only):
     site, columns, types, plats, games, gids, releases = validate_and_collect()
     kinds, tools = load_patches(gids)
@@ -253,7 +267,7 @@ def main(check_only):
     blob = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = (SRC / "index.html").read_text(encoding="utf8")
     page = page.replace("__TITLE__", escape(site["title"])).replace("__DESCRIPTION__", escape(site["description"], quote=True))
-    page = page.replace("/*__STYLE__*/", (SRC / "style.css").read_text(encoding="utf8"))
+    page = page.replace("/*__STYLE__*/", inline_assets((SRC / "style.css").read_text(encoding="utf8")))
     page = page.replace("/*__APP__*/", (SRC / "app.js").read_text(encoding="utf8"))
     page = page.replace("/*__DATA__*/null", blob)
     DIST.mkdir(exist_ok=True)
