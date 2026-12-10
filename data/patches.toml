@@ -23,6 +23,9 @@ label = "Music and sound"
 [kind.features]
 label = "Controls and usability"
 
+[kind.language]
+label = "Translations"
+
 [[tool]]
 name = "Pix's Ultima Patcher"
 kind = "patcher"
@@ -166,3 +169,118 @@ by = "Dragon Baroque"
 summary = "Lets the original DOS Ultima VIII run in Windows' expanded-memory environment. The Codex page itself calls it largely redundant now that modern engines and DOSBox exist."
 status = "Legacy patch, largely redundant on current systems."
 links = [ { name = "Ultima Codex page", url = "https://ultima8.ultimacodex.com/ultima-8-in-windows" } ]
+
+[[tool]]
+name = "Ultima II in Traditional Chinese (u2-cht)"
+kind = "language"
+games = ["u2"]
+by = "wicanr2"
+license = "MIT"
+summary = "Traditional Chinese Ultima II, built as a new cross-platform C and SDL2 engine that follows the original's algorithms and reads its data files. Builds for Windows, Linux, macOS and Android; the bundled tileset comes from the community U2 Upgrade. Playable to the ending."
+needs = "Your own copy of the game: the map, monster and dialogue files go into the build's data folder."
+status = "Version 0.2.1, June 2026; in-game music and exact time-gate positions still to do (checked December 2026)."
+links = [ { name = "GitHub", url = "https://github.com/wicanr2/u2-cht" }, { name = "Releases", url = "https://github.com/wicanr2/u2-cht/releases" } ]
+
+[[tool]]
+name = "Ultima III in Traditional Chinese (u3-cht)"
+kind = "language"
+games = ["u3"]
+by = "wicanr2"
+license = "MIT (code); the game's art, music and text stay with their owners"
+summary = "Traditional Chinese Ultima III, ported to SDL2 from the open-source C code of LairWare's Macintosh version, with UTF-8 text and CJK fonts. Builds for Windows, Linux and macOS."
+needs = "Nothing extra: the release packages include the game data."
+status = "Version 1.0, July 2026 (checked December 2026)."
+links = [ { name = "GitHub", url = "https://github.com/wicanr2/u3-cht" }, { name = "Releases", url = "https://github.com/wicanr2/u3-cht/releases" } ]
+
+[[tool]]
+name = "Ultima IV in Traditional Chinese (u4-cht)"
+kind = "language"
+games = ["u4"]
+by = "wicanr2"
+license = "GPL-3.0 (engine); game data not covered"
+summary = "Traditional Chinese Ultima IV as a fork of the xu4 engine (Allegro 5), with CJK fonts and a load-time text lookup, plus the U4 Upgrade's VGA art and music. Completable; typed input stays in English, and Hawkwind, the Codex questions and some of the ending are still untranslated."
+needs = "Nothing extra: the releases include the Ultima IV freeware data."
+status = "Version 1.0, November 2026; the macOS builds were not tested on real hardware."
+links = [ { name = "GitHub", url = "https://github.com/wicanr2/u4-cht" }, { name = "Releases", url = "https://github.com/wicanr2/u4-cht/releases" } ]
+
+[[tool]]
+name = "Ultima VI Korean Edition (nuvie-korean)"
+kind = "language"
+games = ["u6"]
+by = "developeryesgames"
+license = "GPL-2.0"
+summary = "Full Korean translation of Ultima VI as a fork of the Nuvie engine, with Korean fonts and keyword input. Windows and macOS builds."
+needs = "Your own copy of the game (for example from GOG), copied into the build's ULTIMA6 folder."
+status = "Frequent releases since January 2026; latest 1.6, February 2026 (checked December 2026)."
+links = [ { name = "GitHub", url = "https://github.com/developeryesgames/nuvie-korean" }, { name = "Releases", url = "https://github.com/developeryesgames/nuvie-korean/releases" } ]
+
+[[tool]]
+name = "Ultima VI Exult Remake in Spanish"
+kind = "language"
+games = ["u6"]
+by = "FlaubertNHR"
+summary = "Spanish translation of the Ultima VI conversion for Exult (version 1.3, July 2026), which remakes Ultima VI with Ultima VII graphics. Provides translated usecode source, a vocabulary file and a gumps.vga with the in-graphic text in Spanish; you compile the usecode with the included ucc and copy it into the mod's patch folder."
+needs = "Your own copy of Ultima VII: The Black Gate, Exult and the Ultima VI conversion mod."
+status = "No releases; a single upload in July 2026 (checked December 2026)."
+links = [ { name = "GitHub", url = "https://github.com/FlaubertNHR/Ultima6-exult_spanish" } ]
+
+[[tool]]
+name = "Ultima VII in Brazilian Portuguese"
+kind = "language"
+games = ["u7", "si"]
+by = "Vinoni (vandrioni)"
+summary = "Complete Brazilian Portuguese translation of The Black Gate with Forge of Virtue and of Serpent Isle with The Silver Seed, for the Exult engine. A Windows installer puts the translation in each game's patch folder, adds accented letters to the fonts and installs a patched Exult 1.12.1."
+needs = "Your own English copy of the games (for example the GOG release); Windows 10 or 11 for the installer, or a manual zip."
+status = "Version 2.0, December 2026 (first release November 2026)."
+links = [ { name = "GitHub", url = "https://github.com/vandrioni/ultima7-ptbr" }, { name = "Releases", url = "https://github.com/vandrioni/ultima7-ptbr/releases" } ]
+
+[[tool]]
+name = "Ultima VIII in Portuguese and Spanish"
+kind = "language"
+games = ["u8"]
+by = "Peter Norton (translation, modified game program, USECODE-Tool), L@Zar0 (Spanish translation, original 2015 tools), Velturus (packaging)"
+summary = "Language selector for Ultima VIII: a small Windows patcher, run in the game folder, that adds Portuguese and Spanish beside English and updates U8.EXE to v2.12. Pick the language at launch with u8 -lan PT or u8 -lan SP; plain u8 stays English. It backs up every file it changes, running it again undoes the patch, and more languages can be added without changing the game program. A translation guide built on the USECODE-Tool comes with it."
+needs = "The original 1994 release at v2.10, without the v2.12 patch; the GOG release is not supported yet."
+status = "Free download (Windows patcher, 3.3 MB); undated (checked December 2026)."
+links = [ { name = "Project page", url = "https://zelphuria.com/u8language/" } ]
+
+[[tool]]
+name = "Ultima Underworld in Brazilian Portuguese"
+kind = "language"
+games = ["uw1"]
+by = "israelpossoli"
+summary = "Brazilian Portuguese translation of Ultima Underworld's text, a project begun in 2007: the English and translated strings side by side, and a 2007 STRINGS.PAK build as a pre-release."
+status = "Pre-release only; last change July 2022 (checked December 2026)."
+links = [ { name = "GitHub", url = "https://github.com/israelpossoli/ultimaunderworld-ptbr" }, { name = "Releases", url = "https://github.com/israelpossoli/ultimaunderworld-ptbr/releases" } ]
+
+[[tool]]
+name = "Ultima Underworld in Spanish (PlayStation)"
+kind = "language"
+games = ["uw1"]
+by = "johanderohan"
+summary = "Spanish (Spain) translation of the Japanese-only PlayStation version of Ultima Underworld, translated from the Japanese and checked against Origin's English script, with new subtitles for the voiced videos. An xdelta patch for track 1 of the disc."
+needs = "Your own Japanese PlayStation disc image (SLPS-00742, Rev 1); the page gives the checksums to match."
+status = "Version 1.0, 8 October 2026; not yet played through end to end or tested on a real console."
+links = [ { name = "Project page", url = "https://parchesencastellano.com/traducciones/playstation/ultima-underworld" }, { name = "GitHub", url = "https://github.com/johanderohan/ultima-underworld-traduccion-es" } ]
+
+[[tool]]
+name = "Ultima Underworld I and II in Traditional Chinese (Underworld Exhumed)"
+kind = "language"
+games = ["uw1", "uw2"]
+by = "pmanyeh"
+license = "MIT"
+summary = "Traditional Chinese translation of both Underworld games, built as native Windows and macOS versions on the Underworld Exhumed decompilation, with CJK text layout from the companion Exhume-for-zh runtime. No DOSBox needed; the launcher finds an installed copy."
+needs = "Your own GOG or Steam copy of both games."
+status = "Version 1.1, November 2026; not every route has been played through yet."
+links = [ { name = "GitHub", url = "https://github.com/pmanyeh/Ultima-Underworld-for-zh" }, { name = "Releases", url = "https://github.com/pmanyeh/Ultima-Underworld-for-zh/releases" }, { name = "Exhume-for-zh runtime", url = "https://github.com/pmanyeh/Exhume-for-zh" } ]
+
+[[tool]]
+name = "Ultima Underworld I and II in Traditional Chinese (UnderworldGodot)"
+kind = "language"
+games = ["uw1", "uw2"]
+by = "IsleFan"
+license = "MIT"
+summary = "Traditional Chinese (and English) build of the UnderworldGodot engine recreation for both games, adding optional HD art generated from your own files, sound and music fixes, and saves that work with the original. Its Ultima Underworld I text comes from the Underworld Exhumed translation; the README says the Ultima Underworld II text was translated with AI."
+needs = "Your own GOG copy of both games; optional MT-32 ROMs."
+status = "Version 0.3.1, November 2026; that release was tested only on Apple Silicon Macs."
+links = [ { name = "GitHub", url = "https://github.com/IsleFan/UnderworldGodot-zhTW" }, { name = "Releases", url = "https://github.com/IsleFan/UnderworldGodot-zhTW/releases" } ]
