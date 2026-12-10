@@ -23,6 +23,9 @@ label = "Music and sound"
 [kind.features]
 label = "Controls and usability"
 
+[kind.language]
+label = "Translations"
+
 [[tool]]
 name = "Pix's Ultima Patcher"
 kind = "patcher"
@@ -166,3 +169,13 @@ by = "Dragon Baroque"
 summary = "Lets the original DOS Ultima VIII run in Windows' expanded-memory environment. The Codex page itself calls it largely redundant now that modern engines and DOSBox exist."
 status = "Legacy patch, largely redundant on current systems."
 links = [ { name = "Ultima Codex page", url = "https://ultima8.ultimacodex.com/ultima-8-in-windows" } ]
+
+[[tool]]
+name = "Ultima VIII in Portuguese and Spanish"
+kind = "language"
+games = ["u8"]
+by = "Peter Norton (translation, modified game program, USECODE-Tool), L@Zar0 (Spanish translation, original 2015 tools), Velturus (packaging)"
+summary = "Language selector for Ultima VIII: a small Windows patcher, run in the game folder, that adds Portuguese and Spanish beside English and updates U8.EXE to v2.12. Pick the language at launch with u8 -lan PT or u8 -lan SP; plain u8 stays English. It backs up every file it changes, running it again undoes the patch, and more languages can be added without changing the game program. A translation guide built on the USECODE-Tool comes with it."
+needs = "The original 1994 release at v2.10, without the v2.12 patch; the GOG release is not supported yet."
+status = "Free download (Windows patcher, 3.3 MB); undated (checked December 2026)."
+links = [ { name = "Project page", url = "https://zelphuria.com/u8language/" } ]
