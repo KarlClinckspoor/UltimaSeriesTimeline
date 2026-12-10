@@ -182,6 +182,28 @@ status = "Version 0.2.1, June 2026; in-game music and exact time-gate positions 
 links = [ { name = "GitHub", url = "https://github.com/wicanr2/u2-cht" }, { name = "Releases", url = "https://github.com/wicanr2/u2-cht/releases" } ]
 
 [[tool]]
+name = "Ultima III in Traditional Chinese (u3-cht)"
+kind = "language"
+games = ["u3"]
+by = "wicanr2"
+license = "MIT (code); the game's art, music and text stay with their owners"
+summary = "Traditional Chinese Ultima III, ported to SDL2 from the open-source C code of LairWare's Macintosh version, with UTF-8 text and CJK fonts. Builds for Windows, Linux and macOS."
+needs = "Nothing extra: the release packages include the game data."
+status = "Version 1.0, July 2026 (checked December 2026)."
+links = [ { name = "GitHub", url = "https://github.com/wicanr2/u3-cht" }, { name = "Releases", url = "https://github.com/wicanr2/u3-cht/releases" } ]
+
+[[tool]]
+name = "Ultima IV in Traditional Chinese (u4-cht)"
+kind = "language"
+games = ["u4"]
+by = "wicanr2"
+license = "GPL-3.0 (engine); game data not covered"
+summary = "Traditional Chinese Ultima IV as a fork of the xu4 engine (Allegro 5), with CJK fonts and a load-time text lookup, plus the U4 Upgrade's VGA art and music. Completable; typed input stays in English, and Hawkwind, the Codex questions and some of the ending are still untranslated."
+needs = "Nothing extra: the releases include the Ultima IV freeware data."
+status = "Version 1.0, November 2026; the macOS builds were not tested on real hardware."
+links = [ { name = "GitHub", url = "https://github.com/wicanr2/u4-cht" }, { name = "Releases", url = "https://github.com/wicanr2/u4-cht/releases" } ]
+
+[[tool]]
 name = "Ultima VI Korean Edition (nuvie-korean)"
 kind = "language"
 games = ["u6"]
@@ -191,6 +213,16 @@ summary = "Full Korean translation of Ultima VI as a fork of the Nuvie engine, w
 needs = "Your own copy of the game (for example from GOG), copied into the build's ULTIMA6 folder."
 status = "Frequent releases since January 2026; latest 1.6, February 2026 (checked December 2026)."
 links = [ { name = "GitHub", url = "https://github.com/developeryesgames/nuvie-korean" }, { name = "Releases", url = "https://github.com/developeryesgames/nuvie-korean/releases" } ]
+
+[[tool]]
+name = "Ultima VI Exult Remake in Spanish"
+kind = "language"
+games = ["u6"]
+by = "FlaubertNHR"
+summary = "Spanish translation of the Ultima VI conversion for Exult (version 1.3, July 2026), which remakes Ultima VI with Ultima VII graphics. Provides translated usecode source, a vocabulary file and a gumps.vga with the in-graphic text in Spanish; you compile the usecode with the included ucc and copy it into the mod's patch folder."
+needs = "Your own copy of Ultima VII: The Black Gate, Exult and the Ultima VI conversion mod."
+status = "No releases; a single upload in July 2026 (checked December 2026)."
+links = [ { name = "GitHub", url = "https://github.com/FlaubertNHR/Ultima6-exult_spanish" } ]
 
 [[tool]]
 name = "Ultima VII in Brazilian Portuguese"
@@ -211,6 +243,15 @@ summary = "Language selector for Ultima VIII: a small Windows patcher, run in th
 needs = "The original 1994 release at v2.10, without the v2.12 patch; the GOG release is not supported yet."
 status = "Free download (Windows patcher, 3.3 MB); undated (checked December 2026)."
 links = [ { name = "Project page", url = "https://zelphuria.com/u8language/" } ]
+
+[[tool]]
+name = "Ultima Underworld in Brazilian Portuguese"
+kind = "language"
+games = ["uw1"]
+by = "israelpossoli"
+summary = "Brazilian Portuguese translation of Ultima Underworld's text, a project begun in 2007: the English and translated strings side by side, and a 2007 STRINGS.PAK build as a pre-release."
+status = "Pre-release only; last change July 2022 (checked December 2026)."
+links = [ { name = "GitHub", url = "https://github.com/israelpossoli/ultimaunderworld-ptbr" }, { name = "Releases", url = "https://github.com/israelpossoli/ultimaunderworld-ptbr/releases" } ]
 
 [[tool]]
 name = "Ultima Underworld in Spanish (PlayStation)"
