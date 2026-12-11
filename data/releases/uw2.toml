@@ -65,3 +65,10 @@ type = "engine"
 label = "Underworld Revisited (UW2 preview)"
 note = "Version 0.13.0 of PQMarine's Unity reimplementation adds a first preview of Ultima Underworld II alongside the complete UW1."
 links = [ { name = "Project site", url = "https://pqmarine.github.io/" }, { name = "GitHub", url = "https://github.com/PQMarine/UnderworldRevisited" }, { name = "Releases", url = "https://github.com/PQMarine/UnderworldRevisited/releases/latest" } ]
+
+[[release]]
+year = 2026
+type = "engine"
+label = "Underworld Web"
+note = "Giovanni Viglietta's C and WebAssembly browser engine runs Ultima Underworld II as well as the first game, from your own game files."
+links = [ { name = "Play in the browser", url = "https://underworldweb.org/" }, { name = "FAQ", url = "https://underworldweb.org/faq.html" } ]
