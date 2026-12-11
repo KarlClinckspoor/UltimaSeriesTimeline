@@ -109,3 +109,10 @@ type = "decomp"
 label = "uwr"
 note = "Windows and Linux port in C that runs the Underworld Exhumed decompiled code as its rules core, with its own Vulkan (or Direct3D 12) renderer: hardware ray tracing, DLSS, upscaled and relief-mapped textures, simulated fog and smoke, and spatial MT-32 sound with Steam Audio. Every change from the original can be switched off in the Esc menu. First preview release 17 November 2026; building it needs the Exhumed source. MIT."
 links = [ { name = "GitHub", url = "https://github.com/Balderding/uwr" }, { name = "Releases", url = "https://github.com/Balderding/uwr/releases" } ]
+
+[[release]]
+year = 2026
+type = "engine"
+label = "Underworld Web"
+note = "Giovanni Viglietta's browser engine for both Underworld games, written independently in C and run as WebAssembly with its own WebGL 2 renderer, physics and OPL2 and MT-32 synthesizers, and no third-party engine or libraries. It reads the original executable as data to learn its behaviour but never runs it. Game files stay in the browser and are never uploaded. A personal, noncommercial project from 2026; no source or version published (checked December 2026)."
+links = [ { name = "Play in the browser", url = "https://underworldweb.org/" }, { name = "FAQ", url = "https://underworldweb.org/faq.html" } ]
